@@ -1,0 +1,3 @@
+const texts=['the quick brown fox jumps over the lazy dog','javascript makes the web interactive','practice typing to improve speed'];let t=texts[Math.floor(Math.random()*texts.length)],start=null;const outT=document.getElementById('tyOut'),elT=document.getElementById('tyIn');document.getElementById('tyText').textContent=t;elT.addEventListener('input',()=>{if(!start)start=Date.now();if(elT.value===t){const secs=(Date.now()-start)/1000;const wpm=Math.round((t.split(' ').length)/(secs/60));outT.textContent=`Done! ${wpm} WPM`;setHigh('typingBestWPM',wpm);bumpGame()}});
+
+==== END OF FILES ====

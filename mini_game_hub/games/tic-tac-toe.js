@@ -1,0 +1,6 @@
+const b=document.getElementById('board'),s=document.getElementById('status'),r=document.getElementById('restart');
+let cells=Array(9).fill(''),p='X',run=true,winCombos=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function init(){b.innerHTML='';cells=Array(9).fill('');p='X';run=true;s.textContent=`Player ${p}'s turn`;for(let i=0;i<9;i++){const c=document.createElement('div');c.className='cell';c.dataset.i=i;c.onclick=click;b.appendChild(c);}}
+function click(){const i=+this.dataset.i;if(cells[i]||!run)return;cells[i]=p;this.textContent=p;const w=check();if(w){w.forEach(k=>b.children[k].classList.add('winner'));s.textContent=`${p} wins!`;if(p==='X')addWin('tttWins');bumpGame();run=false;return}if(!cells.includes('')){s.textContent='Draw!';bumpGame();run=false;return}p=p==='X'?'O':'X';s.textContent=`Player ${p}'s turn`}
+function check(){for(const c of winCombos){const[a,b1,c1]=c;if(cells[a]&&cells[a]===cells[b1]&&cells[a]===cells[c1])return c}return null}
+r.onclick=init;init();
